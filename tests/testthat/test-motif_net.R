@@ -159,6 +159,18 @@ test_that("net_x_tetrad counts each tetrad once", {
                "D4")
 })
 
+test_that("net_x_change counts each changed tie once", {
+  a <- manynet::create_explicit(A-B, B-C, C-D)
+  b <- manynet::create_explicit(A-B, B-C, A-D)
+  # C-D is lost and A-D is gained
+  expect_equal(as.numeric(net_x_change(a, b)), 2)
+  expect_equal(as.numeric(net_x_change(a, a)), 0)
+  # a directed tie that is turned around is one tie lost and one gained
+  d1 <- manynet::create_explicit(A-+B, B-+C)
+  d2 <- manynet::create_explicit(B-+A, B-+C)
+  expect_equal(as.numeric(net_x_change(d1, d2)), 2)
+})
+
 test_that("net_x_stability returns the Jaccard index of ties", {
   # two ties shared of four in either
   a <- manynet::create_explicit(A-B, B-C, C-D)
