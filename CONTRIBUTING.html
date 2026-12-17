@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="index.html">netrics</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.2.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.2.1</span>
       </span>
     </div>
 
@@ -173,23 +173,23 @@
 <div class="section level3">
 <h3 id="common-commands">Common commands<a class="anchor" aria-label="anchor" href="#common-commands"></a></h3>
 <p>This is a standard R package developed with <code>devtools</code>/<code>roxygen2</code>. Run these from an R console with the working directory set to the package root (or via <code>Rscript -e</code>).</p>
-<ul><li>Install dependencies / load for development: <code><a href="https://devtools.r-lib.org/reference/load_all.html" class="external-link">devtools::load_all()</a></code>
+<ul><li>Install dependencies / load for development: <code>devtools::load_all()</code>
 </li>
-<li>Regenerate docs &amp; NAMESPACE after editing roxygen comments: <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code>
+<li>Regenerate docs &amp; NAMESPACE after editing roxygen comments: <code>devtools::document()</code>
 </li>
-<li>Run full test suite: <code><a href="https://devtools.r-lib.org/reference/test.html" class="external-link">devtools::test()</a></code>
+<li>Run full test suite: <code>devtools::test()</code>
 </li>
 <li>Run a single test file: <code>devtools::test(filter = "measure_centrality")</code> (matches <code>test-measure_centrality.R</code>), or <code>testthat::test_file("tests/testthat/test-measure_centrality.R")</code>
 </li>
-<li>Full package check (mirrors CI): <code><a href="https://devtools.r-lib.org/reference/check.html" class="external-link">devtools::check()</a></code> or <code><a href="http://r-lib.github.io/rcmdcheck/reference/rcmdcheck.html" class="external-link">rcmdcheck::rcmdcheck()</a></code>
+<li>Full package check (mirrors CI): <code>devtools::check()</code> or <code><a href="http://r-lib.github.io/rcmdcheck/reference/rcmdcheck.html" class="external-link">rcmdcheck::rcmdcheck()</a></code>
 </li>
-<li>Lint: <code><a href="https://lintr.r-lib.org/reference/lint.html" class="external-link">lintr::lint_package()</a></code>
+<li>Lint: <code>lintr::lint_package()</code>
 </li>
-<li>Spell check: <code><a href="https://docs.ropensci.org/spelling/reference/spell_check_package.html" class="external-link">spelling::spell_check_package()</a></code>
+<li>Spell check: <code>spelling::spell_check_package()</code>
 </li>
-<li>Code coverage: <code><a href="https://covr.r-lib.org/reference/package_coverage.html" class="external-link">covr::package_coverage()</a></code>
+<li>Code coverage: <code>covr::package_coverage()</code>
 </li>
-<li>Rebuild <code>README.md</code> from <code>README.Rmd</code>: <code><a href="https://devtools.r-lib.org/reference/build_readme.html" class="external-link">devtools::build_readme()</a></code>
+<li>Rebuild <code>README.md</code> from <code>README.Rmd</code>: <code>devtools::build_readme()</code>
 </li>
 <li>Check every topic is in the pkgdown index: <code><a href="https://pkgdown.r-lib.org/reference/check_pkgdown.html" class="external-link">pkgdown::check_pkgdown()</a></code>
 </li>
@@ -459,7 +459,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a></h3>
-<p>Roxygen is configured with <code>markdown = TRUE</code>; <code>NAMESPACE</code> and all <code>man/*.Rd</code> files are generated — never hand-edit them. Run <code><a href="https://devtools.r-lib.org/reference/document.html" class="external-link">devtools::document()</a></code> after changing any roxygen comment.</p>
+<p>Roxygen is configured with <code>markdown = TRUE</code>; <code>NAMESPACE</code> and all <code>man/*.Rd</code> files are generated — never hand-edit them. Run <code>devtools::document()</code> after changing any roxygen comment.</p>
 <ul><li>Reuse the shared <code>@template</code> fragments in <code>man-roxygen/</code> (e.g. <code>param_data.R</code>, <code>node_measure.R</code>, <code>param_norm.R</code>) instead of re-writing standard <code>@param</code>/<code>@returns</code> docs. If you find yourself writing the same <code>@param</code> twice, add a template. Indeed, prefer defining fewer arguments, so if alpha and beta are both decays, just use <code>decay=</code> as the argument.</li>
 <li>Related functions share one roxygen block via <code>@name</code>/<code>@rdname</code>, matching the file organisation above.</li>
 <li>Name each <code>@section</code> for a function or a method, such as <code>Closeness centrality:</code> or <code>Robustness:</code>, and say in it what the function does and how to read its result. Do not name a section for a kind of network, such as <code>Signed networks:</code>. Where the function behaves differently for a kind of network, add a paragraph to its own section that begins “For signed networks, this function …”. This keeps everything about one function in one place, and keeps generic descriptions of network types off the topic: <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a> documents what a signed or a multilevel network is. Where a topic documents several functions that share such a behaviour, put the paragraph in <code>@details</code> instead.</li>
@@ -470,7 +470,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="readme-and-website">README and website<a class="anchor" aria-label="anchor" href="#readme-and-website"></a></h3>
-<p>The README offers a landing page for new users, both on the GitHub repository as well as on the website. As such, it should make a compelling case for the value added of the package, and not drift out of date. Note that <code>README.md</code> is generated from <code>README.Rmd</code> — edit <code>README.Rmd</code> and re-knit (<code><a href="https://devtools.r-lib.org/reference/build_readme.html" class="external-link">devtools::build_readme()</a></code>), never edit <code>README.md</code> directly.</p>
+<p>The README offers a landing page for new users, both on the GitHub repository as well as on the website. As such, it should make a compelling case for the value added of the package, and not drift out of date. Note that <code>README.md</code> is generated from <code>README.Rmd</code> — edit <code>README.Rmd</code> and re-knit (<code>devtools::build_readme()</code>), never edit <code>README.md</code> directly.</p>
 <p>The website is created by pkgdown from <a href="../pkgdown/_pkgdown.yml">pkgdown/_pkgdown.yml</a>, and is deployed automatically when changes reach <code>main</code>. Please make sure that the pkgdown website will build correctly before opening a PR:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/check_pkgdown.html" class="external-link">check_pkgdown</a></span><span class="op">(</span><span class="op">)</span>              <span class="co"># every topic is in the index</span></span>
