@@ -1,3 +1,10 @@
+# netrics 1.2.1
+
+## Motifs
+
+- Fixed `net_x_change()` counting each changed tie of an undirected network twice
+  - Now counts only the possible ties, as `net_x_stability()` does
+
 # netrics 1.2.0
 
 ## Marks

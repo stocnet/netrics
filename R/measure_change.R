@@ -75,7 +75,9 @@ net_x_change <- function(.data, object2){
   out <- vapply(seq.int(periods), function(x){
     net1 <- manynet::as_matrix(net[[x]])
     net2 <- manynet::as_matrix(net[[x+1]])
-    sum(net1 != net2, na.rm = TRUE)
+    # each possible tie is counted once, as in `net_x_stability()`
+    keep <- .valid_cells(net[[x]], net1)
+    sum(net1[keep] != net2[keep], na.rm = TRUE)
   }, FUN.VALUE = numeric(1))
   make_network_motif(out, .data)
 }
